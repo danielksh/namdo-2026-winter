@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 연말 남도 4박 5일 여행 계획표</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1e3a5f;
+      --accent: #e06d53;
+      --accent-soft: #fff2ee;
+      --green: #2b7a5b;
+      --green-soft: #ebf7f2;
+      --text: #222831;
+      --muted: #5c6773;
+      --border: #e5e9f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #162b47 0%, #274c77 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 16px rgba(22, 43, 71, 0.18);
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+    header p {
+      font-size: 13.5px;
+      opacity: 0.9;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 2px 12px;
+      scrollbar-width: none;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .day-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .day-tag.green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .summary-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .summary-item .label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .summary-item .val {
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--text);
+    }
+    .timeline {
+      list-style: none;
+      border-left: 2px solid #d9e2ec;
+      padding-left: 14px;
+      margin-left: 4px;
+    }
+    .timeline li {
+      position: relative;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .timeline li:last-child { margin-bottom: 0; }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #fff;
+    }
+    .time {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 13px;
+      margin-right: 4px;
+    }
+    .sub {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: 10px;
+      color: #4a2a22;
+    }
+    .callout.green {
+      background: var(--green-soft);
+      border-left-color: var(--green);
+      color: #1f4b3a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    th, td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f8fafc;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+    }
+    tr:last-child td { border-bottom: none; }
+    .check-group-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 14px 0 6px;
+    }
+    .check-group-title:first-child { margin-top: 0; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 6px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+    .check-item.done .check-text {
+      text-decoration: line-through;
+      color: #9aa5b1;
+    }
+    .check-text {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .check-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .reset-btn {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="badge">🎄 2026 연말 여행 · 4박 5일 확정</span>
+  <h1>남도 투어 (부안 · 목포 · 영암 · 무안)</h1>
+  <p>12.25(금) ~ 12.29(화) | 남악 모아엘가 2차 · 안전 · 미식 · 선택 라운드</p>
+</header>
+
+<div class="container">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="overview">요약</button>
+    <button class="tab-btn" data-tab="schedule">일자별 일정</button>
+    <button class="tab-btn" data-tab="food">맛집 가이드</button>
+    <button class="tab-btn" data-tab="budget">회비 · 골프</button>
+    <button class="tab-btn" data-tab="checklist">준비물 체크</button>
+  </nav>
+
+  <!-- 요약 탭 -->
+  <section id="overview" class="section active">
+    <div class="card">
+      <div class="card-title">여행 핵심 정보</div>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="label">여행 기간</div>
+          <div class="val">12/25(금) ~ 12/29(화)</div>
+        </div>
+        <div class="summary-item">
+          <div class="label">1인 회비 (총액)</div>
+          <div class="val">60만 원 (120만 원)</div>
+        </div>
+        <div class="summary-item">
+          <div class="label">베이스캠프</div>
+          <div class="val">남악 모아엘가 2차</div>
+        </div>
+        <div class="summary-item">
+          <div class="label">이동 차량</div>
+          <div class="val">기아 니로 (06:30 픽업)</div>
+        </div>
+      </div>
+      <div class="callout green">
+        <strong>핵심 필수 코스:</strong> 대전 성심당(브런치·빵 구매) · 부안 내소사 · 목포 대청(토요일 점심 1순위) · 삼호읍 식당 & 무화과 카페 · 무안 짚불삼겹살
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">날씨 흐름 예상 (남악 기준)</div>
+      <table>
+        <thead>
+          <tr><th>날짜</th><th>예상 기온 · 날씨</th><th>대응 포인트</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>12/25(금)</strong></td><td>-1~7°C · 비/밤 눈</td><td>이동 시 빗길 안전 운전, 밤 칼바람 대비 숙소 근처 식사</td></tr>
+          <tr><td><strong>12/26(토)</strong></td><td>-5~0°C · 매우 추움/눈</td><td>케이블카 운휴 시 <strong>CGV·메가박스</strong> 무료 영화 전환</td></tr>
+          <tr><td><strong>12/27(일)</strong></td><td>-6~4°C · 구름·눈발</td><td>도로 상태 확인 후 드라이브 & <strong>무안 짚불삼겹살</strong></td></tr>
+          <tr><td><strong>12/28(월)</strong></td><td>-4~7°C · 기온 회복</td><td>⛳ <strong>짐앵(A+B)</strong> 라운드 가능권 진입</td></tr>
+          <tr><td><strong>12/29(화)</strong></td><td>-2~5°C · 비교적 잔잔</td><td>⛳ <strong>카일필립스</strong> 라운드 가능성 가장 높음</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 일자별 일정 탭 -->
+  <section id="schedule" class="section">
+    <div class="card">
+      <div class="card-title">1일차 | 12/25(금) 성탄절 <span class="day-tag">입실 · 내소사</span></div>
+      <ul class="timeline">
+        <li><span class="time">06:00</span> 노량진 출발 <span class="sub">기아 니로 출발 · 방한용품/핫팩 최종 확인</span></li>
+        <li><span class="time">06:30</span> <strong>과천 갈현동 픽업 · 대전 출발</strong> <span class="sub">약 2시간 소요</span></li>
+        <li><span class="time">08:30~10:30</span> <strong>대전 성심당</strong> <span class="sub">여유로운 브런치 & 빵 구매</span></li>
+        <li><span class="time">12:20~14:30</span> <strong>부안 내소사</strong> <span class="sub">전나무 숲길 산책 & 대웅보전 참배(불공)</span></li>
+        <li><span class="time">16:00</span> <strong>남악 모아엘가 2차 입실</strong> <span class="sub">난방 가동, 개인 침구 세팅, 노트북 넷플릭스 연결</span></li>
+        <li><span class="time">18:30</span> 저녁: 기숙사 근처 식당가 <span class="sub">귀갓길 마트/편의점(물·맥주·간식 구매)</span></li>
+        <li><span class="time">20:30~</span> 숙소 영화 타임 <span class="sub">성심당 빵 + 맥주 + 넷플릭스 감상</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">2일차 | 12/26(토) 목포 데이트 <span class="day-tag">대청 최우선</span></div>
+      <ul class="timeline">
+        <li><span class="time">11:00~12:15</span> <strong>점심: [목포] 대청</strong> <span class="sub">이북식 만두전골 + 빈대떡 (061-244-8880 사전 확인 권장)</span></li>
+        <li><span class="time">12:30~15:30</span> <strong>목포해상케이블카 왕복 코스</strong>
+          <span class="sub">1) 북항 승강장 탑승 → 고하도 직행 (갈 때는 유달산 하차 불가)<br>2) 고하도 전망대·해상데크 산책<br>3) 북항행 탑승 → 유달산 승강장 하차(정상 전망) → 북항 복귀</span>
+        </li>
+        <li><span class="time">15:45~</span> 남악 기숙사 복귀 & 휴식 <span class="sub">저녁: 해원횟집(예약) 또는 갯내음</span></li>
+      </ul>
+      <div class="callout">
+        <strong>대청 실패 시 플랜 B:</strong> ① 명신식당(하얀 떡갈비탕) → ② 관우간이음식점(현금/계좌이체만) → ③ 갯내음(하당)<br>
+        <strong>강풍·운휴 시 영화관:</strong> CGV 목포평화광장 / 메가박스 목포하당 (LG U+ · SKT 멤버십 무료 예매)
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">3일차 | 12/27(일) 삼호 & 무안 <span class="day-tag green">짚불삼겹살 필수</span></div>
+      <ul class="timeline">
+        <li><span class="time">아점</span> <strong>[삼호읍] 나주곰탕 / 수연식당</strong> <span class="sub">나주곰탕 07시 오픈 · 수연식당 솥밥 백반</span></li>
+        <li><span class="time">낮</span> 영암호 드라이브 또는 숙소 휴식 <span class="sub">눈·비 오면 넷플릭스 & 낮잠</span></li>
+        <li><span class="time">저녁</span> <strong>[무안 몽탄] 짚불삼겹살</strong> <span class="sub">남악에서 차로 약 25~30분 · 양파김치·칠게장 조합</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">4일차 | 12/28(월) 라운드 ① <span class="day-tag green">짐앵 A+B</span></div>
+      <ul class="timeline">
+        <li><span class="time">오전</span> <strong>영암45 짐앵 코스 (A+B) 2인</strong> <span class="sub">10:30~12:00 티타임 권장 / 추우면 영화관 2차 or 드라이브</span></li>
+        <li><span class="time">오후</span> <strong>무화과 카페 (필수 코스)</strong> <span class="sub">따뜻한 음료 & 무화과 디저트 휴식</span></li>
+        <li><span class="time">식사</span> 점심: 미도반점·수연식당·관우간이음식점 / 저녁: 짚불삼겹살(미방문 시) or 갯내음·해원횟집</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">5일차 | 12/29(화) 라운드 ② & 귀가 <span class="day-tag">카일필립스</span></div>
+      <ul class="timeline">
+        <li><span class="time">오전</span> <strong>영암45 카일필립스 2인</strong> <span class="sub">바람 잔잔할 때 추천 / 추우면 느긋한 아점</span></li>
+        <li><span class="time">오후</span> 무화과 카페 (미방문 시) & 점심 <span class="sub">삼호읍 나주곰탕 · 미도반점 등</span></li>
+        <li><span class="time">휴식</span> 숙소 복귀 후 낮잠 1~2시간 · 짐 정리</li>
+        <li><span class="time">저녁~밤</span> 근처 식사 후 <strong>서울 안전 귀가</strong> <span class="sub">수요일 새벽 도착 대비 휴게소 휴식</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 맛집 가이드 탭 -->
+  <section id="food" class="section">
+    <div class="card">
+      <div class="card-title">핵심 맛집 휴무 · 주의사항</div>
+      <table>
+        <thead>
+          <tr><th>권역</th><th>식당명</th><th>핵심 체크</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>목포</td><td><strong>대청</strong></td><td>11:00~15:00 점심만 (일 휴무) · <code>061-244-8880</code></td></tr>
+          <tr><td>목포</td><td><strong>명신식당</strong></td><td>09:00~19:30 매일 · 하얀 떡갈비탕 (대청 플랜 B 1순위)</td></tr>
+          <tr><td>목포</td><td><strong>관우간이음식점</strong></td><td>11:00~17:00 (일 휴무) · <strong>현금·계좌이체 전용</strong></td></tr>
+          <tr><td>목포</td><td><strong>갯내음</strong></td><td>11:30~22:00 (금 휴무) · BT 15:00~17:00</td></tr>
+          <tr><td>목포</td><td><strong>해원횟집</strong></td><td>사전 예약 필수 · <code>061-277-5965</code> (지리탕 추천)</td></tr>
+          <tr><td>삼호</td><td><strong>나주곰탕</strong></td><td>07:00~16:00 아침·점심 전용</td></tr>
+          <tr><td>삼호</td><td><strong>수연식당</strong></td><td>08:30~20:30 · BT 15:30~16:30</td></tr>
+          <tr><td>삼호</td><td><strong>미도반점</strong></td><td>점심 전용 (볶음밥·탕수육)</td></tr>
+          <tr><td>무안</td><td><strong>짚불삼겹살</strong></td><td><strong>필수 방문</strong> (일/월 저녁 추천)</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <strong>※ 제외된 식당:</strong> 너구리 식당 (연말 휴무로 이번 일정 제외)
+      </div>
+    </div>
+  </section>
+
+  <!-- 회비·골프 탭 -->
+  <section id="budget" class="section">
+    <div class="card">
+      <div class="card-title">1인 회비 60만 원 (2인 총 120만 원 기준)</div>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>예상 금액 (2인)</th><th>비고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>숙박비</td><td><strong>0원</strong></td><td>남악 모아엘가 2차 기숙사</td></tr>
+          <tr><td>골프 2회</td><td><strong>410,000원</strong></td><td>짐앵 17만 + 카일필립스 24만</td></tr>
+          <tr><td>교통비</td><td>약 15~20만 원</td><td>기아 니로 주유 + 통행료</td></tr>
+          <tr><td>식비</td><td>약 50~65만 원</td><td>성심당·대청·삼호·짚불·장보기</td></tr>
+          <tr><td>카페 · 간식</td><td>약 6~10만 원</td><td>무화과 카페(필수) 등</td></tr>
+          <tr><td>관광 · 영화</td><td>약 5~7만 원</td><td>케이블카(영화관 시 멤버십 무료)</td></tr>
+        </tbody>
+      </table>
+      <div class="callout green">
+        날씨로 인해 라운드를 1회만 하거나 취소할 경우, 남는 24만~41만 원은 맛있는 저녁 식사나 정산 후 반환에 활용!
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">영암45 월·화 공식 요금 적용 (2인 기준)</div>
+      <table>
+        <thead>
+          <tr><th>코스</th><th>그린피 (2인)</th><th>카트비 (1대)</th><th>합계</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>짐앵 (월)</strong><br><span class="sub">A+B 코스 추천</span></td>
+            <td>120,000원<br><span class="sub">(6만 × 2)</span></td>
+            <td>50,000원<br><span class="sub">(2인용)</span></td>
+            <td><strong>170,000원</strong></td>
+          </tr>
+          <tr>
+            <td><strong>카일필립스 (화)</strong><br><span class="sub">바람 잔잔할 때</span></td>
+            <td>140,000원<br><span class="sub">(7만 × 2)</span></td>
+            <td>100,000원<br><span class="sub">(4인용)</span></td>
+            <td><strong>240,000원</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 준비물 체크리스트 탭 -->
+  <section id="checklist" class="section">
+    <div class="card">
+      <div class="card-title">개인 준비물 체크리스트 <span class="day-tag green" id="progressTag">0/13</span></div>
+      <div id="checklistRoot"></div>
+      <button class="reset-btn" id="resetBtn">초기 상태로 되돌리기</button>
+    </div>
+  </section>
+
+  <footer>
+    안전하고 따뜻한 연말 남도 여행 되세요 🎄⛳
+  </footer>
+</div>
+
+<script>
+  // 탭 전환
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // 체크리스트 데이터 (현재 체크 상태 반영)
+  const CHECK_DATA = [
+    { id: "1", cat: "의류 (골프 · 일상)", label: "월요일(12/28) 라운드 착장 (영하권 대비)", sub: "기모 발열 이너 + 폴라티/니트 + 경량 패딩조끼 + 방풍 아우터 + 기모 본딩 팬츠", done: true },
+    { id: "2", cat: "의류 (골프 · 일상)", label: "화요일(12/29) 라운드 착장 (바람·체감 추위 대비)", sub: "기모 발열 이너 + 니트/플리스 + 경량 패딩(또는 방풍 스웨터) + 기모 팬츠", done: true },
+    { id: "3", cat: "의류 (골프 · 일상)", label: "일상복 (금~화 4박 5일분)", sub: "두꺼운 패딩 1벌, 니트/맨투맨 3~4벌, 편한 바지 2벌, 기숙사 실내복", done: true },
+    { id: "4", cat: "의류 (골프 · 일상)", label: "속옷 및 양말 (여유분 포함)", sub: "속옷 5세트, 일상 양말 4켤레, 두꺼운 겨울용 골프 양말 2~3켤레", done: true },
+    { id: "5", cat: "침구 · 세면 (기숙사 필수)", label: "개인 침구류 (기숙사 이불 없음)", sub: "압축팩 패킹 완료", done: true },
+    { id: "6", cat: "침구 · 세면 (기숙사 필수)", label: "수건 4~5장 (기숙사 수건 없음)", sub: "4박 5일 세안·샤워용 넉넉히 지참", done: true },
+    { id: "7", cat: "침구 · 세면 (기숙사 필수)", label: "개인 세면도구 및 스킨케어", sub: "준비 완료", done: true },
+    { id: "8", cat: "골프 장비 · 방한소품", label: "골프클럽 풀세트 및 캐디백·보스턴백", sub: "준비 완료 (월·화 날씨 확인 후 선택 라운드용)", done: true },
+    { id: "9", cat: "골프 장비 · 방한소품", label: "골프화 및 라운드 소모품", sub: "골프화, 장갑, 골프공, 티, 볼마커, 거리측정기", done: true },
+    { id: "10", cat: "골프 장비 · 방한소품", label: "방한용품 및 핫팩 넉넉히 (10개 이상)", sub: "주머니용·부착용 핫팩, 방풍 넥워머, 귀마개, 벙어리장갑, 보온병", done: false },
+    { id: "11", cat: "디지털 · 엔터테인먼트", label: "노트북 및 넷플릭스 시청 세트", sub: "본체, 충전기, 무선 마우스, 오프라인 영화 다운로드, 핫스팟 확인", done: true },
+    { id: "12", cat: "디지털 · 엔터테인먼트", label: "충전기 및 보조배터리", sub: "스마트폰 충전기, 거리측정기 케이블, 차량용 시거잭 충전기", done: true },
+    { id: "13", cat: "기타 개인용품", label: "신분증 · 현금 · 개인 상비약", sub: "운전면허증, 현금(관우간이음식점용), 소화제·진통제·파스", done: true }
+  ];
+
+  const STORAGE_KEY = 'namdo_2026_checklist_v1';
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && typeof saved === 'object') return saved;
+    } catch (e) {}
+    const init = {};
+    CHECK_DATA.forEach(item => init[item.id] = item.done);
+    return init;
+  }
+
+  let state = loadState();
+  const root = document.getElementById('checklistRoot');
+  const progressTag = document.getElementById('progressTag');
+
+  function renderChecklist() {
+    root.innerHTML = '';
+    const cats = [...new Set(CHECK_DATA.map(i => i.cat))];
+    let doneCount = 0;
+
+    cats.forEach(cat => {
+      const h = document.createElement('div');
+      h.className = 'check-group-title';
+      h.textContent = cat;
+      root.appendChild(h);
+
+      CHECK_DATA.filter(i => i.cat === cat).forEach(item => {
+        const checked = !!state[item.id];
+        if (checked) doneCount++;
+        const label = document.createElement('label');
+        label.className = 'check-item' + (checked ? ' done' : '');
+        label.innerHTML = `
+          <input type="checkbox" ${checked ? 'checked' : ''} data-id="${item.id}" />
+          <span class="check-text">${item.label}<span class="check-sub">${item.sub}</span></span>
+        `;
+        label.querySelector('input').addEventListener('change', (e) => {
+          state[item.id] = e.target.checked;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderChecklist();
+        });
+        root.appendChild(label);
+      });
+    });
+
+    progressTag.textContent = `${doneCount}/${CHECK_DATA.length}`;
+  }
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    localStorage.removeItem(STORAGE_KEY);
+    state = loadState();
+    renderChecklist();
+  });
+
+  renderChecklist();
+</script>
+</body>
+</html>
