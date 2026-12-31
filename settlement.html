@@ -111,6 +111,7 @@
     }
     .tag-check { background: #eef2ff; color: #3730a3; }
     .tag-hyundai { background: #fef3c7; color: #92400e; }
+    .tag-samsung { background: #fce7f3; color: #9d174d; }
     .tag-onnuri { background: #dcfce7; color: #166534; }
     .tag-hipass { background: #dbeafe; color: #1e40af; }
     .tag-exclude { background: #f3f4f6; color: #6b7280; }
@@ -125,8 +126,8 @@
     <div class="badge-row">
       <span class="badge">총 주행거리 897.5 km</span>
       <span class="badge">평균 연비 19.7 km/L</span>
-      <span class="badge">주행시간 15:48</span>
       <span class="badge">하이패스 26,500원 포함</span>
+      <span class="badge">케이블카 51,240원 포함</span>
     </div>
   </header>
 
@@ -138,18 +139,18 @@
     </div>
     <div class="card stat-card">
       <div class="stat-label">총 순수 여행 지출액</div>
-      <div class="stat-value text-primary">1,030,647원</div>
+      <div class="stat-value text-primary">1,081,887원</div>
       <div class="stat-sub">취소 및 개인 제외 항목 반영</div>
     </div>
     <div class="card stat-card">
       <div class="stat-label">최종 잔여 회비</div>
-      <div class="stat-value text-accent">169,353원</div>
-      <div class="stat-sub">1인당 약 84,677원</div>
+      <div class="stat-value text-accent">118,113원</div>
+      <div class="stat-sub">1인당 약 59,057원</div>
     </div>
     <div class="card stat-card">
       <div class="stat-label">성호 님 환급 받을 금액</div>
-      <div class="stat-value text-warn">162,747원</div>
-      <div class="stat-sub">현대 + 온누리 + 하이패스</div>
+      <div class="stat-value text-warn">213,987원</div>
+      <div class="stat-sub">현대 + 삼성 + 온누리 + 하이패스</div>
     </div>
   </div>
 
@@ -162,6 +163,13 @@
           <span>현대카드(개인) 대납분 (예산예당호 주유 + 목포 택시 3회)</span>
         </label>
         <strong>93,167원</strong>
+      </li>
+      <li>
+        <label class="check-label">
+          <input type="checkbox" data-key="refund_samsung" />
+          <span>삼성카드(개인) 대납분 (12/26 놀유니버스 · 목포해상케이블카)</span>
+        </label>
+        <strong>51,240원</strong>
       </li>
       <li>
         <label class="check-label">
@@ -195,6 +203,7 @@
       <button class="filter-btn active" data-filter="all">전체</button>
       <button class="filter-btn" data-filter="체크">회비 체크카드</button>
       <button class="filter-btn" data-filter="현대">현대카드(환급)</button>
+      <button class="filter-btn" data-filter="삼성">삼성카드(환급)</button>
       <button class="filter-btn" data-filter="온누리">온누리(환급)</button>
       <button class="filter-btn" data-filter="하이패스">하이패스(환급)</button>
       <button class="filter-btn" data-filter="12.25">1일차(25일)</button>
@@ -229,9 +238,10 @@
       { name: "⛳ 골프 (영암45 라운드·부대비용)", amount: 454000, color: "#1d4ed8" },
       { name: "🍽️ 식사 · 간식 · 카페", amount: 395900, color: "#059669" },
       { name: "⛽ 교통 · 주유 · 주차 · 하이패스", amount: 123167, color: "#d97706" },
-      { name: "🛒 장보기 · 편의점 · 기타", amount: 57580, color: "#6366f1" }
+      { name: "🛒 장보기 · 편의점 · 기타 (김 등)", amount: 57580, color: "#6366f1" },
+      { name: "🚡 관광 · 체험 (목포해상케이블카)", amount: 51240, color: "#db2777" }
     ];
-    const totalAmount = 1030647;
+    const totalAmount = 1081887;
 
     const barsEl = document.getElementById("categoryBars");
     categories.forEach(c => {
@@ -268,10 +278,11 @@
       { date: "12.26", time: "11:52", name: "명신식당", method: "체크", amount: 35000, note: "떡갈비탕·내장탕·막걸리" },
       { date: "12.26", time: "11:55", name: "코사마트용산점", method: "체크", amount: 900, note: "" },
       { date: "12.26", time: "12:07", name: "목포난영다방1.2", method: "체크", amount: 20700, note: "카페" },
-      { date: "12.26", time: "17:05", name: "유한회사 대한물산", method: "체크", amount: 18000, note: "천일염 등" },
+      { date: "12.26", time: "17:05", name: "유한회사 대한물산", method: "체크", amount: 18000, note: "김·특산물 구매" },
       { date: "12.26", time: "19:10", name: "독천식당", method: "체크", amount: 123000, note: "낙지 풀코스" },
       { date: "12.26", time: "20:25", name: "지엠마트남악점", method: "온누리", amount: 17100, note: "환급 대상" },
       { date: "12.26", time: "20:25", name: "지엠마트남악점", method: "온누리", amount: 17420, note: "12/30 결제취소", exclude: true },
+      { date: "12.26", time: "-", name: "놀유니버스 (목포해상케이블카)", method: "삼성", amount: 51240, note: "환급 대상 (정가 55,100원 할인)" },
       { date: "12.26", time: "-", name: "택시-전남12바7131", method: "현대", amount: 13500, note: "환급 대상" },
       { date: "12.26", time: "-", name: "택시-전남 12 바 7291", method: "현대", amount: 6900, note: "환급 대상" },
       { date: "12.26", time: "-", name: "택시-02 노 2002", method: "현대", amount: 2000, note: "환급 대상" },
@@ -301,14 +312,14 @@
       { date: "12.29", time: "-", name: "삼성화재해상보험 12월", method: "제외", amount: 5280, note: "정기 보험료", exclude: true }
     ];
 
-    const tagClass = { "체크": "tag-check", "현대": "tag-hyundai", "온누리": "tag-onnuri", "하이패스": "tag-hipass", "제외": "tag-exclude" };
-    const tagLabel = { "체크": "회비 체크카드", "현대": "현대카드", "온누리": "온누리(국민)", "하이패스": "후불하이패스", "제외": "제외/확인" };
+    const tagClass = { "체크": "tag-check", "현대": "tag-hyundai", "삼성": "tag-samsung", "온누리": "tag-onnuri", "하이패스": "tag-hipass", "제외": "tag-exclude" };
+    const tagLabel = { "체크": "회비 체크카드", "현대": "현대카드", "삼성": "삼성카드", "온누리": "온누리(국민)", "하이패스": "후불하이패스", "제외": "제외/확인" };
 
     function renderTable(filter = "all") {
       const tbody = document.getElementById("txBody");
       const filtered = txs.filter(t => {
         if (filter === "all") return true;
-        if (["체크", "현대", "온누리", "하이패스"].includes(filter)) return t.method === filter;
+        if (["체크", "현대", "삼성", "온누리", "하이패스"].includes(filter)) return t.method === filter;
         return t.date === filter;
       });
       tbody.innerHTML = filtered.map(t => `
