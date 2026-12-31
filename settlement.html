@@ -11,12 +11,9 @@
       --text: #1f2937;
       --muted: #6b7280;
       --primary: #1d4ed8;
-      --primary-light: #eff6ff;
       --accent: #059669;
-      --accent-light: #ecfdf5;
       --warn: #d97706;
       --warn-light: #fffbeb;
-      --danger: #dc2626;
       --border: #e5e7eb;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -100,7 +97,7 @@
       border-color: var(--primary);
     }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 520px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 560px; }
     th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
     th { background: #f9fafb; color: var(--muted); font-weight: 600; font-size: 0.8rem; }
     td.num, th.num { text-align: right; white-space: nowrap; }
@@ -115,6 +112,7 @@
     .tag-check { background: #eef2ff; color: #3730a3; }
     .tag-hyundai { background: #fef3c7; color: #92400e; }
     .tag-onnuri { background: #dcfce7; color: #166534; }
+    .tag-hipass { background: #dbeafe; color: #1e40af; }
     .tag-exclude { background: #f3f4f6; color: #6b7280; }
     .muted-row { color: #9ca3af; text-decoration: line-through; }
     footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin: 20px 0 8px; }
@@ -128,7 +126,7 @@
       <span class="badge">총 주행거리 897.5 km</span>
       <span class="badge">평균 연비 19.7 km/L</span>
       <span class="badge">주행시간 15:48</span>
-      <span class="badge">인원 2명 (SH & EN)</span>
+      <span class="badge">하이패스 26,500원 포함</span>
     </div>
   </header>
 
@@ -140,18 +138,18 @@
     </div>
     <div class="card stat-card">
       <div class="stat-label">총 순수 여행 지출액</div>
-      <div class="stat-value text-primary">1,004,147원</div>
+      <div class="stat-value text-primary">1,030,647원</div>
       <div class="stat-sub">취소 및 개인 제외 항목 반영</div>
     </div>
     <div class="card stat-card">
       <div class="stat-label">최종 잔여 회비</div>
-      <div class="stat-value text-accent">195,853원</div>
-      <div class="stat-sub">1인당 약 97,927원</div>
+      <div class="stat-value text-accent">169,353원</div>
+      <div class="stat-sub">1인당 약 84,677원</div>
     </div>
     <div class="card stat-card">
       <div class="stat-label">성호 님 환급 받을 금액</div>
-      <div class="stat-value text-warn">136,247원</div>
-      <div class="stat-sub">현대카드 + 온누리 미환급분</div>
+      <div class="stat-value text-warn">162,747원</div>
+      <div class="stat-sub">현대 + 온누리 + 하이패스</div>
     </div>
   </div>
 
@@ -172,6 +170,13 @@
         </label>
         <strong>43,080원</strong>
       </li>
+      <li>
+        <label class="check-label">
+          <input type="checkbox" data-key="refund_hipass" />
+          <span>후불하이패스 통행료 (12/25 하행 21,400 + 12/29 상행 5,100)</span>
+        </label>
+        <strong>26,500원</strong>
+      </li>
       <li style="color:#6b7280; font-size:0.83rem; border-top:1px dashed #fcd34d; margin-top:6px; padding-top:6px;">
         <span>✓ 기환급 완료 (12/25 수라간박상선 37,000 + 지엠마트 28,600)</span>
         <span>65,600원</span>
@@ -191,6 +196,7 @@
       <button class="filter-btn" data-filter="체크">회비 체크카드</button>
       <button class="filter-btn" data-filter="현대">현대카드(환급)</button>
       <button class="filter-btn" data-filter="온누리">온누리(환급)</button>
+      <button class="filter-btn" data-filter="하이패스">하이패스(환급)</button>
       <button class="filter-btn" data-filter="12.25">1일차(25일)</button>
       <button class="filter-btn" data-filter="12.26">2일차(26일)</button>
       <button class="filter-btn" data-filter="12.27">3일차(27일)</button>
@@ -203,7 +209,7 @@
           <tr>
             <th>일자</th>
             <th>시간</th>
-            <th>가맹점명</th>
+            <th>가맹점명 / 구간</th>
             <th>결제수단</th>
             <th class="num">금액</th>
             <th>비고</th>
@@ -222,10 +228,10 @@
     const categories = [
       { name: "⛳ 골프 (영암45 라운드·부대비용)", amount: 454000, color: "#1d4ed8" },
       { name: "🍽️ 식사 · 간식 · 카페", amount: 395900, color: "#059669" },
-      { name: "⛽ 교통 · 주유 · 주차", amount: 96667, color: "#d97706" },
+      { name: "⛽ 교통 · 주유 · 주차 · 하이패스", amount: 123167, color: "#d97706" },
       { name: "🛒 장보기 · 편의점 · 기타", amount: 57580, color: "#6366f1" }
     ];
-    const totalAmount = 1004147;
+    const totalAmount = 1030647;
 
     const barsEl = document.getElementById("categoryBars");
     categories.forEach(c => {
@@ -243,13 +249,18 @@
     });
 
     const txs = [
+      { date: "12.25", time: "06:19", name: "미지정 → 북청계", method: "하이패스", amount: 100, note: "환급 대상" },
+      { date: "12.25", time: "06:27", name: "미지정 → 의왕", method: "하이패스", amount: 1000, note: "환급 대상" },
+      { date: "12.25", time: "06:30", name: "북수원 → 대전", method: "하이패스", amount: 8400, note: "환급 대상" },
       { date: "12.25", time: "08:53", name: "성심당", method: "체크", amount: 26200, note: "" },
       { date: "12.25", time: "08:59", name: "성심당", method: "체크", amount: 24000, note: "즉시 취소됨", exclude: true },
       { date: "12.25", time: "08:59", name: "성심당", method: "체크", amount: 22700, note: "" },
       { date: "12.25", time: "09:03", name: "성심당", method: "체크", amount: 11000, note: "" },
       { date: "12.25", time: "10:34", name: "sk 쉴더스_주차료", method: "체크", amount: 1500, note: "대전 주차료" },
+      { date: "12.25", time: "10:55", name: "안영 → 줄포", method: "하이패스", amount: 6800, note: "환급 대상" },
       { date: "12.25", time: "13:54", name: "들바다", method: "체크", amount: 15000, note: "부안 식사/간식" },
       { date: "12.25", time: "14:07", name: "변산반도국립공원사", method: "체크", amount: 2000, note: "내소사" },
+      { date: "12.25", time: "15:20", name: "줄포 → 목포", method: "하이패스", amount: 5100, note: "환급 대상" },
       { date: "12.25", time: "19:34", name: "수라간박상선", method: "체크", amount: 37000, note: "온누리 기환급 완료" },
       { date: "12.25", time: "19:38", name: "지엠마트_물외", method: "체크", amount: 28600, note: "온누리 기환급 완료" },
 
@@ -283,18 +294,21 @@
       { date: "12.29", time: "09:29", name: "골프존카운티 영암", method: "체크", amount: 27000, note: "나주곰탕·생맥주" },
       { date: "12.29", time: "17:32", name: "두암음식점", method: "체크", amount: 43000, note: "짚불삼겹살·칠게비빔밥" },
       { date: "12.29", time: "20:04", name: "씨유(CU)E예산예당호", method: "체크", amount: 3000, note: "어묵·쫀드기" },
+      { date: "12.29", time: "22:15", name: "포승상2 → 서서울", method: "하이패스", amount: 1400, note: "환급 대상" },
+      { date: "12.29", time: "22:15", name: "포승상2 → 서서울", method: "하이패스", amount: 2500, note: "환급 대상" },
+      { date: "12.29", time: "22:56", name: "미지정 → 북의왕", method: "하이패스", amount: 1200, note: "환급 대상" },
       { date: "12.29", time: "-", name: "예산예당호 주유", method: "현대", amount: 70767, note: "환급 대상" },
       { date: "12.29", time: "-", name: "삼성화재해상보험 12월", method: "제외", amount: 5280, note: "정기 보험료", exclude: true }
     ];
 
-    const tagClass = { "체크": "tag-check", "현대": "tag-hyundai", "온누리": "tag-onnuri", "제외": "tag-exclude" };
-    const tagLabel = { "체크": "회비 체크카드", "현대": "현대카드", "온누리": "온누리(국민)", "제외": "제외/확인" };
+    const tagClass = { "체크": "tag-check", "현대": "tag-hyundai", "온누리": "tag-onnuri", "하이패스": "tag-hipass", "제외": "tag-exclude" };
+    const tagLabel = { "체크": "회비 체크카드", "현대": "현대카드", "온누리": "온누리(국민)", "하이패스": "후불하이패스", "제외": "제외/확인" };
 
     function renderTable(filter = "all") {
       const tbody = document.getElementById("txBody");
       const filtered = txs.filter(t => {
         if (filter === "all") return true;
-        if (["체크", "현대", "온누리"].includes(filter)) return t.method === filter;
+        if (["체크", "현대", "온누리", "하이패스"].includes(filter)) return t.method === filter;
         return t.date === filter;
       });
       tbody.innerHTML = filtered.map(t => `
