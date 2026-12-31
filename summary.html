@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 연말 남도 여행 추억 & 동선</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #059669;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .nav-link {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+    .nav-link.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 24px 20px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+    header h1 { font-size: 1.45rem; margin-bottom: 6px; }
+    header p { font-size: 0.9rem; opacity: 0.9; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .badge {
+      background: rgba(255,255,255,0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); }
+    .stat-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; color: var(--primary); }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 8px;
+      background: rgba(244, 246, 249, 0.92);
+      backdrop-filter: blur(6px);
+      padding: 8px 0;
+      z-index: 10;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .day-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .day-title { font-size: 1.12rem; font-weight: 700; color: #0f172a; }
+    .day-weather {
+      font-size: 0.78rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 20px;
+      border-left: 2px solid #cbd5e1;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-dot {
+      position: absolute;
+      left: -26px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px #93c5fd;
+    }
+    .tl-time {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .tl-place {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .tl-desc {
+      font-size: 0.88rem;
+      color: #4b5563;
+      margin-top: 2px;
+    }
+    .cost-pill {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.75rem;
+      background: #ecfdf5;
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 24px 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-bar">
+    <a href="summary.html" class="nav-link active">📖 여행 추억 & 동선</a>
+    <a href="settlement.html" class="nav-link">💰 정산서 보기</a>
+  </div>
+
+  <header>
+    <h1>2026 연말 남도 여행 추억</h1>
+    <p>2026.12.25(금) ~ 12.29(화) · 4박 5일 · SH & EN</p>
+    <div class="badge-row">
+      <span class="badge">남악 모아엘가 2차</span>
+      <span class="badge">목포 눈보라 투어</span>
+      <span class="badge">영암45 2라운드</span>
+      <span class="badge">무안 짚불삼겹살</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="stat-card">
+      <div class="stat-label">총 주행거리</div>
+      <div class="stat-value">897.5 km</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">평균 연비</div>
+      <div class="stat-value">19.7 km/L</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">골프 라운드</div>
+      <div class="stat-value">2회 (짐앵/카일)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">총 여행 지출</div>
+      <div class="stat-value">1,081,887원</div>
+    </div>
+  </div>
+
+  <div class="filters" id="filterBar">
+    <button class="filter-btn active" data-day="all">전체 5일</button>
+    <button class="filter-btn" data-day="day1">1일차 (12/25)</button>
+    <button class="filter-btn" data-day="day2">2일차 (12/26)</button>
+    <button class="filter-btn" data-day="day3">3일차 (12/27)</button>
+    <button class="filter-btn" data-day="day4">4일차 (12/28)</button>
+    <button class="filter-btn" data-day="day5">5일차 (12/29)</button>
+  </div>
+
+  <main id="timelineContainer"></main>
+
+  <footer>
+    2026 연말 남도 여행 아카이브 · SH & EN
+  </footer>
+
+  <script>
+    const days = [
+      {
+        id: "day1",
+        title: "1일차 · 12.25(금) 성탄절 대전·부안·남악 입실",
+        weather: "흐림·맑음·바람·눈",
+        items: [
+          { time: "06:10 ~ 08:00", place: "서울 출발 ➔ 대전 성심당", desc: "크리스마스 케이크 줄로 문화원 주차장이 통제되어 정오B 주차장에 주차 후 빵과 샌드위치 포장. 문화원에서 먹던 중 한 분이 딸기파티 타르트를 나눠주셔서 기분 좋게 배불리 식사!", cost: "성심당 59,900원 · 주차 1,500원" },
+          { time: "13:54 ~ 14:30", place: "부안 들바다 · 내소사 · 개암사", desc: "내소사에서 양초 공양을 하고 부처님과 대화 후 탑돌이 9바퀴. 이동 중 은남 님 눈에 들어온 개암사에도 즉흥 방문해 기암괴석 감상.", cost: "들바다 15,000원 · 내소사 2,000원" },
+          { time: "오후", place: "남악 모아엘가 2차 입실", desc: "영학 님 연락(다른 사람이 기숙사를 보러 온다)에 잠시 혼란스러웠으나 다행히 오지 않기로 정리되어 안심." },
+          { time: "19:34 ~ 19:38", place: "수라간 박상선 & 지엠마트", desc: "갑자기 거세진 눈보라 속에 꼬막솥밥·민어솥밥으로 저녁 식사 후 물·맥주·쓰레기봉투 장보기.", cost: "수라간 37,000원 · 지엠마트 28,600원 (온누리 기환급)" },
+          { time: "22:00 ~", place: "크리스마스 밤 마무리", desc: "베트남에서 사 온 샴페인과 딸기 샌드위치로 오붓하게 1일차 마무리." }
+        ]
+      },
+      {
+        id: "day2",
+        title: "2일차 · 12.26(토) 목포 눈보라 투어 & 케이블카",
+        weather: "강풍 · 폭설",
+        items: [
+          { time: "오전", place: "목포 원도심 · 대청(휴업) · 여객터미널", desc: "눈보라 뚫고 도착한 대청은 휴업. 11시까지 쫀드기 사고, 배편이 모두 통제된 여객터미널 구경 및 천일염 구매." },
+          { time: "11:52 ~ 12:07", place: "명신식당 & 목포난영다방", desc: "대청 대신 선택한 명신식당에서 떡갈비탕·내장탕·막걸리로 몸을 녹인 뒤 난영다방에서 커피 타임.", cost: "명신식당 35,000원 · 난영다방 20,700원" },
+          { time: "오후", place: "목포해상케이블카 & 유달산 눈꽃", desc: "눈보라에 흔들리는 케이블카를 타고 고하도 해상데크·해안동굴 감상 후 우주여행 같은 눈보라를 뚫고 유달산 마당바위 설경 완료!", cost: "놀유니버스(삼성카드) 51,240원" },
+          { time: "17:05", place: "유한회사 대한물산", desc: "김·특산물 구매.", cost: "대한물산 18,000원" },
+          { time: "19:10 ~ 20:25", place: "독천식당 & 지엠마트남악점", desc: "낙지 탕탕이·소맥·호롱이·연포탕 풀코스 후 1번 버스 타고 남악고 하차, 지엠마트 들러 귀가.", cost: "독천식당 123,000원 · 지엠마트 17,100원" }
+        ]
+      },
+      {
+        id: "day3",
+        title: "3일차 · 12.27(일) 숙소 휴식 & 목포 원도심 나들이",
+        weather: "눈 온 뒤 휴식",
+        items: [
+          { time: "낮", place: "숙소에서 체력 충전", desc: "전날 내린 눈 때문에 숙소에서 느긋하게 뒹굴거리며 휴식." },
+          { time: "15:23 ~ 16:45", place: "원조순대떡볶이 ➔ 영택", desc: "순대떡볶이 식사 후 염통꼬치 포장. 산책하다 들른 영택에서 삼합과 막걸리 한잔.", cost: "순대떡볶이 11,000원 · GS25 4,400원 · 영택 34,000원" },
+          { time: "오후", place: "노적봉 미술관 & 전망", desc: "노적봉에 올라 미술관 관람 및 탁 트인 목포 경치 감상." },
+          { time: "18:40 ~ 밤", place: "초원식당 & 넷플릭스", desc: "게살비빔밥으로 저녁 식사 후 숙소 복귀, 포장해 온 염통꼬치 안주로 <천천히 강렬하게> 시청 후 취침.", cost: "초원식당 35,000원 · 지엠마트 4,980원" }
+        ]
+      },
+      {
+        id: "day4",
+        title: "4일차 · 12.28(월) 영암45 짐앵 코스 & 삼호읍",
+        weather: "맑고 쌀쌀함",
+        items: [
+          { time: "10:06 ~ 16:37", place: "골프존카운티 영암45 (짐앵 A+B)", desc: "11시 10분 티오프로 2인 라운드 무사히 완료하고 개운하게 샤워 후 출발.", cost: "식음료 27,000원 · 라운드 240,000원" },
+          { time: "오후", place: "삼호읍 카페무화", desc: "무화과 빵과 무화과 시그니처 음료 2잔(따뜻한 것 1, 차가운 것 1)으로 당 충전." },
+          { time: "17:53", place: "수연식당 (수궁식당 오입장)", desc: "옆집 수궁식당에 잘못 들어갔다가 나와서 수연식당 입장. 생선구이는 아쉬웠지만 밑반찬과 제육볶음은 괜찮은 편.", cost: "수연식당 24,000원" },
+          { time: "19:06 ~ 19:31", place: "지엠마트 2회 방문 & 늘푸름", desc: "정산 수정받고 물·맥주 구매 후, 콜라 사러 옆 CU 대신 추운 날씨에 굳이 지엠마트까지 걸어가 콜라와 옆집 귤 1kg 구매.", cost: "지엠마트 11,000원 · 늘푸름 10,000원" },
+          { time: "밤", place: "남도 마지막 밤", desc: "짐 패킹 완료 후 <천천히 강렬하게> 보며 맥주 한잔, 오붓한 마지막 밤 마무리." }
+        ]
+      },
+      {
+        id: "day5",
+        title: "5일차 · 12.29(화) 카일필립스 · 무화정 · 두암식당 · 귀가",
+        weather: "바람 잔잔·좋음",
+        items: [
+          { time: "아침 ~ 09:29", place: "체크아웃 ➔ 영암45 조식", desc: "커피와 남은 성심당 빵으로 간단히 먹고 짐 적재·청소 완료. 몇 분 차이로 황태해장국 조식을 놓쳐 나주곰탕+생맥주 한잔.", cost: "영암45 식음료 27,000원" },
+          { time: "오전 ~ 오후", place: "영암45 카일필립스 코스", desc: "앞뒤 팀 부담에 잔소리가 늘어 잠시 분위기가 서먹했지만, 날씨가 워낙 좋아 기분은 괜찮았고 마지막 홀 드라이버 샷이 완벽하게 맞음!" },
+          { time: "오후", place: "무화정 (영학 님 만남)", desc: "서울 출발 전 영학 님 연락으로 만나 케이크·빵·무화과 음료 대접받고 우산 선물까지 수령. 카페무화보다 훨씬 고급스럽고 넓은 분위기." },
+          { time: "17:32", place: "무안 몽탄 두암식당", desc: "산골 같은 위치지만 손님이 북적이는 노포. 짚불삼겹살과 칠게 비빔밥을 칠게장에 찍어 먹으니 특이하고 맛있음!", cost: "두암식당 43,000원" },
+          { time: "20:04 ~ 자정", place: "예산예당호 휴게소 ➔ 서울 도착", desc: "주유등이 들어와 휴게소에서 어묵·데운 쫀드기 구매 및 주유. 은남 님은 차에서 <천천히 강렬하게> 완주 후 귀가, 자정 다 되어 도착.", cost: "주유 70,767원 · CU 3,000원 · 하이패스 5,100원" }
+        ]
+      }
+    ];
+
+    const container = document.getElementById("timelineContainer");
+
+    function renderDays(filter = "all") {
+      const target = filter === "all" ? days : days.filter(d => d.id === filter);
+      container.innerHTML = target.map(d => `
+        <section class="day-card">
+          <div class="day-header">
+            <div class="day-title">${d.title}</div>
+            <span class="day-weather">${d.weather}</span>
+          </div>
+          <div class="timeline">
+            ${d.items.map(item => `
+              <div class="tl-item">
+                <span class="tl-dot"></span>
+                <div class="tl-time">${item.time}</div>
+                <div class="tl-place">${item.place}</div>
+                <div class="tl-desc">${item.desc}</div>
+                ${item.cost ? `<span class="cost-pill">${item.cost}</span>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `).join("");
+    }
+
+    document.getElementById("filterBar").addEventListener("click", e => {
+      if (!e.target.classList.contains("filter-btn")) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      renderDays(e.target.dataset.day);
+    });
+
+    renderDays();
+  </script>
+</body>
+</html>
